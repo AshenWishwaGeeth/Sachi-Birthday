@@ -104,6 +104,37 @@
   #navdots a.active{ background:var(--gold); box-shadow:0 0 10px 2px rgba(207,159,78,.6); transform:scale(1.3); }
   @media (max-width:576px){ #navdots{ right:12px; } }
 
+  .photo-row{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:18px;
+    max-width:760px;
+    margin:0 auto 34px;
+  }
+  .photo-card{
+    position:relative;
+    overflow:hidden;
+    border-radius:22px;
+    border:1px solid rgba(231,197,131,.25);
+    box-shadow:0 18px 40px rgba(0,0,0,.28);
+    background:rgba(255,255,255,.04);
+    backdrop-filter:blur(6px);
+  }
+  .photo-card img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+    display:block;
+    transition:transform .55s ease, filter .55s ease;
+  }
+  .photo-card:hover img{ transform:scale(1.05); filter:saturate(1.08); }
+  .photo-card:nth-child(2){ transform:translateY(-8px); }
+  .photo-card:nth-child(3){ transform:translateY(6px); }
+  @media (max-width:768px){
+    .photo-row{ grid-template-columns:1fr; max-width:360px; }
+    .photo-card:nth-child(2), .photo-card:nth-child(3){ transform:none; }
+  }
+
   /* ---------- PAGE / SECTION BASE ---------- */
   .page{
     position:relative; min-height:100vh; z-index:3;
@@ -126,6 +157,72 @@
 
   /* ---------- HERO ---------- */
   #hero{ background:radial-gradient(ellipse at 50% 20%, var(--bg1b) 0%, var(--bg1a) 70%); }
+
+  /* ---- balloon border for first page ---- */
+  .balloon-border {
+    position: absolute;
+    inset: 12px;
+    pointer-events: none;
+    z-index: 5;
+    border: 4px dashed rgba(207,159,78,0.18);
+    border-radius: 60px 60px 40px 40px;
+    box-shadow: 
+      inset 0 0 0 2px rgba(221,143,160,0.08),
+      0 0 0 2px rgba(221,143,160,0.08);
+    animation: borderPulse 4s ease-in-out infinite;
+  }
+  .balloon-border::before,
+  .balloon-border::after {
+    content: '';
+    position: absolute;
+    width: 22px; height: 28px;
+    background: radial-gradient(circle at 40% 35%, #f4d0d8, #dd8fa0 70%, #b06b7a);
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    box-shadow: 0 2px 12px rgba(221,143,160,0.3);
+    transform: rotate(-4deg);
+    animation: floatBalloon 5s ease-in-out infinite;
+  }
+  .balloon-border::before {
+    top: 6%; left: 6%;
+    animation-delay: 0s;
+    width: 26px; height: 32px;
+  }
+  .balloon-border::after {
+    bottom: 6%; right: 6%;
+    width: 30px; height: 36px;
+    animation-delay: 2.2s;
+    background: radial-gradient(circle at 35% 30%, #e7d5a8, #cf9f4e 70%, #a87d3a);
+  }
+  /* extra balloons via pseudo on a wrapper */
+  .balloon-extra {
+    position: absolute;
+    z-index: 5;
+    pointer-events: none;
+    inset: 0;
+  }
+  .balloon-extra span {
+    position: absolute;
+    display: block;
+    width: 16px; height: 20px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    background: radial-gradient(circle at 40% 30%, #f4d0d8, #dd8fa0);
+    box-shadow: 0 2px 10px rgba(221,143,160,0.25);
+    animation: floatBalloon 6s ease-in-out infinite;
+  }
+  .balloon-extra span:nth-child(1) { top: 14%; right: 8%; width: 20px; height: 24px; background: radial-gradient(circle at 35% 30%, #d4c4a0, #b89a6a); animation-delay: 0.7s; }
+  .balloon-extra span:nth-child(2) { bottom: 18%; left: 5%; width: 24px; height: 28px; background: radial-gradient(circle at 40% 30%, #f0cad2, #d48b9a); animation-delay: 1.9s; }
+  .balloon-extra span:nth-child(3) { top: 8%; left: 12%; width: 14px; height: 18px; background: radial-gradient(circle at 40% 30%, #e7d5a8, #cf9f4e); animation-delay: 3.4s; }
+  .balloon-extra span:nth-child(4) { bottom: 8%; right: 14%; width: 18px; height: 22px; background: radial-gradient(circle at 35% 30%, #f4d0d8, #dd8fa0); animation-delay: 0.2s; }
+
+  @keyframes floatBalloon {
+    0%, 100% { transform: translateY(0) rotate(-3deg) scale(1); opacity: 0.6; }
+    50% { transform: translateY(-14px) rotate(5deg) scale(1.05); opacity: 0.95; }
+  }
+  @keyframes borderPulse {
+    0%, 100% { border-color: rgba(207,159,78,0.18); box-shadow: inset 0 0 0 2px rgba(221,143,160,0.08), 0 0 0 2px rgba(221,143,160,0.08); }
+    50% { border-color: rgba(221,143,160,0.35); box-shadow: inset 0 0 0 4px rgba(221,143,160,0.15), 0 0 0 4px rgba(221,143,160,0.15); }
+  }
+
   .eyebrow{
     letter-spacing:.28em; font-size:.8rem; color:var(--rose);
     text-transform:uppercase; margin-bottom:18px; opacity:.9;
@@ -232,17 +329,25 @@
   <!-- side nav dots -->
   <div id="navdots">
     <a href="#hero" class="active" data-target="hero"></a>
-    <a href="#memory" data-target="memory"></a>
     <a href="#poem" data-target="poem"></a>
   </div>
 
   <!-- ============ PAGE 1 : HERO ============ -->
   <section id="hero" class="page">
+    <!-- balloon border -->
+    <div class="balloon-border"></div>
+    <div class="balloon-extra">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
     <svg class="corner-motif tl" viewBox="0 0 100 100"><path d="M5 5 Q40 5 40 40 Q40 60 60 60 Q90 60 90 95" fill="none" stroke="#cf9f4e" stroke-width="2"/><circle cx="40" cy="40" r="4" fill="#dd8fa0"/></svg>
     <svg class="corner-motif tr" viewBox="0 0 100 100"><path d="M5 5 Q40 5 40 40 Q40 60 60 60 Q90 60 90 95" fill="none" stroke="#cf9f4e" stroke-width="2"/><circle cx="40" cy="40" r="4" fill="#dd8fa0"/></svg>
 
     <div class="page-inner">
-      <div class="eyebrow">ආදරයෙන් · පුතාගෙන්</div>
+      <div class="eyebrow">ආදරයෙන් · පුතූගෙන්</div>
       <h1 class="hero-title">සුභ උපන්දිනයක්<br><span>ආච්චි! 🌸</span></h1>
       <p class="hero-sub">වසර ගානක සෙනෙහස, එකම හදකින් ගැබ් වී...</p>
 
@@ -265,29 +370,17 @@
     </div>
   </section>
 
-  <!-- ============ PAGE 2 : MEMORY ============ -->
-  <section id="memory" class="page">
-    <svg class="corner-motif bl" viewBox="0 0 100 100"><path d="M5 5 Q40 5 40 40 Q40 60 60 60 Q90 60 90 95" fill="none" stroke="#e7c583" stroke-width="2"/><circle cx="40" cy="40" r="4" fill="#cf9f4e"/></svg>
-    <svg class="corner-motif br" viewBox="0 0 100 100"><path d="M5 5 Q40 5 40 40 Q40 60 60 60 Q90 60 90 95" fill="none" stroke="#e7c583" stroke-width="2"/><circle cx="40" cy="40" r="4" fill="#cf9f4e"/></svg>
-
-    <div class="page-inner">
-      <div class="eyebrow">ආච්චිගේ මග ඔස්සේ</div>
-      <div class="quote-mark">“</div>
-      <h2 class="memory-heading">පුංචි අත් ඔබ අතේ රැඳුනු දා පටන්</h2>
-      <p class="memory-para">ඔබේ අත් දෙක මගේ ජීවිතයේ පළමු පියවර වූයේය. එදා පටන් අද දක්වා, ඔබේ සෙනෙහස මගේ හදවතේ නොනිවෙන ආලෝකයක් ලෙස දිලිසෙනවා.</p>
-      <p class="memory-para">මෙම විශේෂ දිනයේ, ලොව පුරා ආදරය හා ආශිර්වාද ඔබට එවනවා, ආච්චි — ඔබ නිසාම මම මම වෙනවා.</p>
-      <div class="scroll-cue">
-        <span>කවිය කියවන්න</span>
-        <span class="arrow">⌄</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PAGE 3 : POEM ============ -->
+  <!-- ============ PAGE 2 : POEM ============ -->
   <section id="poem" class="page">
     <div class="page-inner">
-      <div class="poem-eyebrow">ආච්චිට ලියූ කවියක්</div>
+
       <h2 class="poem-title">🌸 ආදරණීය ආච්චිට 🌸</h2>
+
+      <div class="photo-row" aria-label="ආච්චිගේ ඡායාරූප">
+        <div class="photo-card"><img src="images/1.jpeg" alt="ආච්චිගේ ඡායාරූප 1"></div>
+        <div class="photo-card"><img src="images/2.jpeg" alt="ආච්චිගේ ඡායාරූප 2"></div>
+        <div class="photo-card"><img src="images/3.jpeg" alt="ආච්චිගේ ඡායාරූප 3"></div>
+      </div>
 
       <div class="poem-stanza">
         <p class="poem-line">කාලය ගත වී ගියද</p>
@@ -318,7 +411,7 @@
     </div>
   </section>
 
-  <footer class="credit">සාදන ලද්දේ ආදරයෙන් 🌸</footer>
+ 
 
 <script>
   // ---------- LOADER: 1,2,3 count then reveal ----------
