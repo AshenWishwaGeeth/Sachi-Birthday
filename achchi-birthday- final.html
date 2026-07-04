@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>සුභ උපන්දිනයක්, ආච්චි 🌸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yaldevi:wght@400;600;700&family=Noto+Sans+Sinhala:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root{
+    --ink:#f4ead9;
+    --ink-soft:#d9c9b4;
+    --gold:#cf9f4e;
+    --gold-soft:#e7c583;
+    --rose:#dd8fa0;
+
+    --bg1a:#170d13; --bg1b:#2a1420; /* hero: maroon-black */
+    --bg2a:#0e1a16; --bg2b:#173226; /* memory: deep green-black */
+    --bg3a:#0d060a; --bg3b:#210710; /* poem: near-black wine */
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth; scroll-snap-type:y proximity;}
+  body{
+    margin:0;
+    font-family:'Noto Sans Sinhala', sans-serif;
+    color:var(--ink);
+    overflow-x:hidden;
+    background:#0d0709;
+  }
+  h1,h2,.display-font{font-family:'Yaldevi','Noto Sans Sinhala',sans-serif;}
+
+  ::selection{background:var(--gold); color:#1a0d10;}
+
+  /* ---------- LOADER ---------- */
+  #loader{
+    position:fixed; inset:0; z-index:9999;
+    background:radial-gradient(ellipse at center, #241019 0%, #0d060a 100%);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    transition:opacity .9s ease, visibility .9s ease;
+  }
+  #loader.hide{opacity:0; visibility:hidden; pointer-events:none;}
+  .loader-ring{
+    width:110px; height:110px; border-radius:50%;
+    border:2px solid rgba(207,159,78,.25);
+    border-top-color:var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    animation:spin 2.2s linear infinite;
+    margin-bottom:22px;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg);} }
+  #loader-count{
+    font-size:2.2rem; font-weight:700; color:var(--gold-soft);
+    font-family:'Yaldevi',sans-serif;
+  }
+  #loader-text{
+    letter-spacing:.12em; color:var(--ink-soft); font-size:.95rem; opacity:.8;
+  }
+
+  /* ---------- FLOATING PETALS (persistent live animation) ---------- */
+  #petal-field{
+    position:fixed; inset:0; z-index:2; pointer-events:none; overflow:hidden;
+  }
+  .petal{
+    position:absolute; top:-8%; will-change:transform, opacity;
+    animation-name:fall, sway;
+    animation-timing-function:linear, ease-in-out;
+    animation-iteration-count:infinite, infinite;
+    opacity:.85;
+    filter:drop-shadow(0 0 6px rgba(221,143,160,.25));
+  }
+  @keyframes fall{
+    0%{ transform:translateY(-10vh) rotate(0deg); }
+    100%{ transform:translateY(110vh) rotate(340deg); }
+  }
+  @keyframes sway{
+    0%,100%{ margin-left:0px; }
+    50%{ margin-left:40px; }
+  }
+  .firefly{
+    position:absolute; width:5px; height:5px; border-radius:50%;
+    background:var(--gold-soft); opacity:0;
+    box-shadow:0 0 8px 3px rgba(231,197,131,.6);
+    animation:glow linear infinite;
+  }
+  @keyframes glow{
+    0%,100%{ opacity:0; transform:translateY(0) scale(.6); }
+    50%{ opacity:.9; transform:translateY(-30px) scale(1); }
+  }
+
+  /* ---------- NAV DOTS ---------- */
+  #navdots{
+    position:fixed; right:22px; top:50%; transform:translateY(-50%);
+    z-index:50; display:flex; flex-direction:column; gap:14px;
+  }
+  #navdots a{
+    width:10px; height:10px; border-radius:50%;
+    background:rgba(244,234,217,.25);
+    border:1px solid rgba(244,234,217,.35);
+    display:block; transition:all .35s ease;
+  }
+  #navdots a.active{ background:var(--gold); box-shadow:0 0 10px 2px rgba(207,159,78,.6); transform:scale(1.3); }
+  @media (max-width:576px){ #navdots{ right:12px; } }
+
+  /* ---------- PAGE / SECTION BASE ---------- */
+  .page{
+    position:relative; min-height:100vh; z-index:3;
+    display:flex; align-items:center; justify-content:center;
+    scroll-snap-align:start;
+    padding:6vh 5vw;
+    overflow:hidden;
+  }
+  .page-inner{ position:relative; z-index:4; max-width:820px; width:100%; text-align:center; }
+
+  /* corner motif */
+  .corner-motif{
+    position:absolute; width:90px; height:90px; opacity:.35; z-index:3;
+  }
+  .corner-motif.tl{ top:26px; left:26px; }
+  .corner-motif.tr{ top:26px; right:26px; transform:scaleX(-1); }
+  .corner-motif.bl{ bottom:26px; left:26px; transform:scaleY(-1); }
+  .corner-motif.br{ bottom:26px; right:26px; transform:scale(-1,-1); }
+  @media (max-width:576px){ .corner-motif{ width:56px; height:56px; } }
+
+  /* ---------- HERO ---------- */
+  #hero{ background:radial-gradient(ellipse at 50% 20%, var(--bg1b) 0%, var(--bg1a) 70%); }
+  .eyebrow{
+    letter-spacing:.28em; font-size:.8rem; color:var(--rose);
+    text-transform:uppercase; margin-bottom:18px; opacity:.9;
+  }
+  .hero-title{
+    font-size:clamp(2.4rem, 7vw, 4.6rem);
+    font-weight:700; line-height:1.15; margin-bottom:18px;
+    color:var(--ink);
+    text-shadow:0 0 30px rgba(207,159,78,.25);
+  }
+  .hero-title span{ color:var(--gold-soft); }
+  .hero-sub{ color:var(--ink-soft); font-size:1.15rem; margin-bottom:46px; }
+
+  /* diya lamp */
+  .diya-wrap{ display:flex; justify-content:center; margin-bottom:10px; }
+  .flame{
+    transform-origin:50% 100%;
+    animation:flicker 2.6s ease-in-out infinite;
+  }
+  @keyframes flicker{
+    0%,100%{ transform:scaleY(1) scaleX(1) rotate(0deg); opacity:1; }
+    20%{ transform:scaleY(1.08) scaleX(.95) rotate(-2deg); opacity:.95; }
+    45%{ transform:scaleY(.92) scaleX(1.05) rotate(2deg); opacity:1; }
+    70%{ transform:scaleY(1.05) scaleX(.97) rotate(-1deg); opacity:.9; }
+  }
+
+  .scroll-cue{
+    margin-top:36px; color:var(--ink-soft); font-size:.85rem; letter-spacing:.1em;
+    display:flex; flex-direction:column; align-items:center; gap:6px; opacity:.75;
+  }
+  .scroll-cue .arrow{ animation:bob 1.8s ease-in-out infinite; font-size:1.1rem; color:var(--gold-soft); }
+  @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(8px);} }
+
+  /* ---------- MEMORY PAGE ---------- */
+  #memory{ background:radial-gradient(ellipse at 50% 80%, var(--bg2b) 0%, var(--bg2a) 70%); }
+  #memory .eyebrow{ color:var(--gold-soft); }
+  .memory-heading{
+    font-size:clamp(1.7rem, 4.6vw, 2.6rem); font-weight:600; margin-bottom:28px; color:var(--ink);
+  }
+  .memory-para{
+    color:var(--ink-soft); font-size:1.12rem; line-height:2.05; margin-bottom:20px;
+  }
+  .quote-mark{ font-size:3rem; color:var(--gold); opacity:.5; line-height:1; margin-bottom:6px; font-family:serif; }
+
+  /* ---------- POEM PAGE ---------- */
+  #poem{ background:radial-gradient(ellipse at 50% 30%, var(--bg3b) 0%, var(--bg3a) 75%); padding-top:10vh; padding-bottom:10vh; }
+  .poem-eyebrow{ color:var(--rose); letter-spacing:.25em; font-size:.8rem; text-transform:uppercase; margin-bottom:8px; }
+  .poem-title{ font-size:clamp(1.6rem,4.4vw,2.3rem); color:var(--gold-soft); margin-bottom:52px; font-weight:600; }
+
+  .poem-stanza{ margin-bottom:38px; }
+  .poem-line{
+    font-size:clamp(1.05rem, 2.6vw, 1.35rem);
+    line-height:1.95;
+    color:var(--ink-soft);
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity 1s ease, transform 1s ease, color .6s ease;
+  }
+  .poem-line.show{ opacity:1; transform:translateY(0); color:var(--ink); }
+
+  .poem-finale{
+    margin-top:20px;
+    font-size:clamp(1.4rem, 4vw, 2.1rem);
+    font-weight:700;
+    color:var(--gold);
+    opacity:0; transform:scale(.9);
+    transition:opacity 1.2s ease, transform 1.2s ease;
+    text-shadow:0 0 24px rgba(207,159,78,.35);
+  }
+  .poem-finale.show{ opacity:1; transform:scale(1); }
+
+  .poem-sign{
+    margin-top:26px; color:var(--ink-soft); font-style:italic; letter-spacing:.05em;
+    opacity:0; transition:opacity 1.4s ease 1.6s;
+  }
+  .poem-sign.show{ opacity:.85; }
+
+  .burst-petal{
+    position:absolute; font-size:1.4rem; opacity:0; pointer-events:none;
+  }
+
+  footer.credit{
+    position:relative; z-index:4; text-align:center; color:var(--ink-soft);
+    font-size:.8rem; opacity:.5; padding:26px 0 40px; background:var(--bg3a);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .petal, .firefly, .flame, .scroll-cue .arrow{ animation:none !important; }
+    .poem-line, .poem-finale, .poem-sign{ transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-ring"><span id="loader-count">1</span></div>
+    <div id="loader-text">සූදානම් වෙමින්...</div>
+  </div>
+
+  <!-- persistent live petal / firefly background -->
+  <div id="petal-field"></div>
+
+  <!-- side nav dots -->
+  <div id="navdots">
+    <a href="#hero" class="active" data-target="hero"></a>
+    <a href="#memory" data-target="memory"></a>
+    <a href="#poem" data-target="poem"></a>
+  </div>
+
+  <!-- ============ PAGE 1 : HERO ============ -->
+  <section id="hero" class="page">
+    <svg class="corner-motif tl" viewBox="0 0 100 100"><path d="M5 5 Q40 5 40 40 Q40 60 60 60 Q90 60 90 95" fill="none" stroke="#cf9f4e" stroke-width="2"/><circle cx="40" cy="40" r="4" fill="#dd8fa0"/></svg>
+    <svg class="corner-motif tr" viewBox="0 0 100 100"><path d="M5 5 Q40 5 40 40 Q40 60 60 60 Q90 60 90 95" fill="none" stroke="#cf9f4e" stroke-width="2"/><circle cx="40" cy="40" r="4" fill="#dd8fa0"/></svg>
+
+    <div class="page-inner">
+      <div class="eyebrow">ආදරයෙන් · පුතාගෙන්</div>
+      <h1 class="hero-title">සුභ උපන්දිනයක්<br><span>ආච්චි! 🌸</span></h1>
+      <p class="hero-sub">වසර ගානක සෙනෙහස, එකම හදකින් ගැබ් වී...</p>
+
+      <div class="diya-wrap">
+        <svg width="90" height="110" viewBox="0 0 90 110">
+          <ellipse cx="45" cy="88" rx="34" ry="10" fill="#8a5a22"/>
+          <path d="M12 82 Q45 100 78 82 Q78 68 45 68 Q12 68 12 82 Z" fill="#cf9f4e"/>
+          <ellipse cx="45" cy="70" rx="10" ry="4" fill="#3a220c"/>
+          <g class="flame">
+            <path d="M45 62 Q34 44 45 24 Q56 44 45 62 Z" fill="#e7c583"/>
+            <path d="M45 58 Q39 46 45 34 Q51 46 45 58 Z" fill="#f4ead9"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="scroll-cue">
+        <span>දිගටම කියවන්න</span>
+        <span class="arrow">⌄</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 2 : MEMORY ============ -->
+  <section id="memory" class="page">
+    <svg class="corner-motif bl" viewBox="0 0 100 100"><path d="M5 5 Q40 5 40 40 Q40 60 60 60 Q90 60 90 95" fill="none" stroke="#e7c583" stroke-width="2"/><circle cx="40" cy="40" r="4" fill="#cf9f4e"/></svg>
+    <svg class="corner-motif br" viewBox="0 0 100 100"><path d="M5 5 Q40 5 40 40 Q40 60 60 60 Q90 60 90 95" fill="none" stroke="#e7c583" stroke-width="2"/><circle cx="40" cy="40" r="4" fill="#cf9f4e"/></svg>
+
+    <div class="page-inner">
+      <div class="eyebrow">ආච්චිගේ මග ඔස්සේ</div>
+      <div class="quote-mark">“</div>
+      <h2 class="memory-heading">පුංචි අත් ඔබ අතේ රැඳුනු දා පටන්</h2>
+      <p class="memory-para">ඔබේ අත් දෙක මගේ ජීවිතයේ පළමු පියවර වූයේය. එදා පටන් අද දක්වා, ඔබේ සෙනෙහස මගේ හදවතේ නොනිවෙන ආලෝකයක් ලෙස දිලිසෙනවා.</p>
+      <p class="memory-para">මෙම විශේෂ දිනයේ, ලොව පුරා ආදරය හා ආශිර්වාද ඔබට එවනවා, ආච්චි — ඔබ නිසාම මම මම වෙනවා.</p>
+      <div class="scroll-cue">
+        <span>කවිය කියවන්න</span>
+        <span class="arrow">⌄</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 3 : POEM ============ -->
+  <section id="poem" class="page">
+    <div class="page-inner">
+      <div class="poem-eyebrow">ආච්චිට ලියූ කවියක්</div>
+      <h2 class="poem-title">🌸 ආදරණීය ආච්චිට 🌸</h2>
+
+      <div class="poem-stanza">
+        <p class="poem-line">කාලය ගත වී ගියද</p>
+        <p class="poem-line">නොවෙනස් වූ එකම සෙනේහය</p>
+        <p class="poem-line">ඔබේ සිත බැදි ආදරයයි...</p>
+      </div>
+
+      <div class="poem-stanza">
+        <p class="poem-line">පුංචි දවස්වල අතේ එල්ලී තැබූ</p>
+        <p class="poem-line">ජීවිතයේ මුල් පියවර ඔස්සේ</p>
+        <p class="poem-line">මා තවමත් සෙමින් පා තබමින් සිටී...</p>
+      </div>
+
+      <div class="poem-stanza">
+        <p class="poem-line">එදා පටන්, වැටුන හැම තැනදීම</p>
+        <p class="poem-line">අඬන හැම මොහොතකදී ද</p>
+        <p class="poem-line">සැනසුම වූයේ නුඹම පමණයි...</p>
+      </div>
+
+      <div class="poem-stanza">
+        <p class="poem-line">අප ජීවන ගමනේ</p>
+        <p class="poem-line">සතුට, සිනහ, ආශිර්වාදය</p>
+        <p class="poem-line">නුඹේ සිනහා මුව මඬලයි...</p>
+      </div>
+
+      <p class="poem-finale">සුභ උපන්දිනයක් වේවා, මගේ ආදරණීය ආච්චි! 🌸</p>
+      <p class="poem-sign">ආසිරි පැතුම්<br>— — — පුතූ — — —</p>
+    </div>
+  </section>
+
+  <footer class="credit">සාදන ලද්දේ ආදරයෙන් 🌸</footer>
+
+<script>
+  // ---------- LOADER: 1,2,3 count then reveal ----------
+  (function(){
+    const el = document.getElementById('loader-count');
+    let n = 1;
+    const max = 3;
+    const timer = setInterval(()=>{
+      n++;
+      if(n <= max){ el.textContent = n; }
+      if(n >= max + 1){
+        clearInterval(timer);
+        document.getElementById('loader').classList.add('hide');
+      }
+    }, 550);
+  })();
+
+  // ---------- FLOATING PETALS + FIREFLIES (persistent) ----------
+  (function(){
+    const field = document.getElementById('petal-field');
+    const petalEmojis = ['🌸','🌺','🏵️'];
+    const count = window.innerWidth < 576 ? 12 : 22;
+    for(let i=0;i<count;i++){
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.textContent = petalEmojis[Math.floor(Math.random()*petalEmojis.length)];
+      const left = Math.random()*100;
+      const fallDur = 10 + Math.random()*12;
+      const swayDur = 3 + Math.random()*3;
+      const delay = Math.random()*-20;
+      const size = 0.9 + Math.random()*1.1;
+      p.style.left = left + 'vw';
+      p.style.fontSize = size + 'rem';
+      p.style.animationDuration = fallDur+'s, '+swayDur+'s';
+      p.style.animationDelay = delay+'s, '+delay+'s';
+      field.appendChild(p);
+    }
+    const fireflyCount = window.innerWidth < 576 ? 10 : 18;
+    for(let i=0;i<fireflyCount;i++){
+      const f = document.createElement('div');
+      f.className = 'firefly';
+      f.style.left = (Math.random()*100)+'vw';
+      f.style.top = (Math.random()*100)+'vh';
+      f.style.animationDuration = (3+Math.random()*4)+'s';
+      f.style.animationDelay = (Math.random()*-6)+'s';
+      field.appendChild(f);
+    }
+  })();
+
+  // ---------- NAV DOTS active state ----------
+  (function(){
+    const dots = document.querySelectorAll('#navdots a');
+    const sections = document.querySelectorAll('.page');
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          dots.forEach(d=>d.classList.remove('active'));
+          const match = document.querySelector('#navdots a[data-target="'+entry.target.id+'"]');
+          if(match) match.classList.add('active');
+        }
+      });
+    }, {threshold:0.5});
+    sections.forEach(s=>obs.observe(s));
+  })();
+
+  // ---------- POEM: reveal line by line when section is visible ----------
+  (function(){
+    const poemSection = document.getElementById('poem');
+    const lines = document.querySelectorAll('.poem-line');
+    const finale = document.querySelector('.poem-finale');
+    const sign = document.querySelector('.poem-sign');
+    let played = false;
+
+    function playPoem(){
+      if(played) return;
+      played = true;
+      lines.forEach((line, i)=>{
+        setTimeout(()=>{ line.classList.add('show'); }, i*550);
+      });
+      const finaleDelay = lines.length*550 + 400;
+      setTimeout(()=>{
+        finale.classList.add('show');
+        burstPetals();
+      }, finaleDelay);
+      setTimeout(()=>{ sign.classList.add('show'); }, finaleDelay + 200);
+    }
+
+    function burstPetals(){
+      const emojis = ['🌸','🌺','✨'];
+      for(let i=0;i<16;i++){
+        const b = document.createElement('div');
+        b.className = 'burst-petal';
+        b.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        b.style.left = (45 + (Math.random()*10-5)) + '%';
+        b.style.top = '30%';
+        poemSection.appendChild(b);
+        const angle = Math.random()*Math.PI*2;
+        const dist = 80 + Math.random()*140;
+        const dx = Math.cos(angle)*dist;
+        const dy = Math.sin(angle)*dist - 40;
+        b.animate([
+          { transform:'translate(0,0) scale(.6)', opacity:0 },
+          { transform:'translate('+(dx*0.3)+'px,'+(dy*0.3)+'px) scale(1.1)', opacity:1, offset:0.3 },
+          { transform:'translate('+dx+'px,'+(dy+120)+'px) scale(.8)', opacity:0 }
+        ], { duration:2200+Math.random()*800, easing:'ease-out' });
+        setTimeout(()=>b.remove(), 3200);
+      }
+    }
+
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting && entry.intersectionRatio > 0.35){
+          playPoem();
+        }
+      });
+    }, {threshold:[0.35]});
+    obs.observe(poemSection);
+  })();
+</script>
+
+</body>
+</html>
